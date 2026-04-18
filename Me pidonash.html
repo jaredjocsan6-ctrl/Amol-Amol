@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Universo Animado</title>
+<style>
+    body {
+        margin: 0;
+        overflow: hidden;
+        background: black;
+        font-family: Arial, sans-serif;
+        color: white;
+    }
+
+    .universo {
+        position: absolute;
+        width: 100%;
+        height: 40%;
+        top: 0;
+        background: black;
+        overflow: hidden;
+    }
+
+    .estrella {
+        position: absolute;
+        width: 2px;
+        height: 2px;
+        background: white;
+        animation: parpadeo 2s infinite alternate;
+    }
+
+    @keyframes parpadeo {
+        from { opacity: 0.2; }
+        to { opacity: 1; }
+    }
+
+    .objeto {
+        position: absolute;
+        width: 120px;
+        text-align: center;
+    }
+
+    .objeto img {
+        width: 100%;
+        display: block;
+    }
+
+    .texto {
+        font-size: 18px;
+        margin-top: 5px;
+    }
+
+    .mensaje {
+        position: absolute;
+        bottom: 10px;
+        width: 100%;
+        text-align: center;
+        font-size: 14px;
+        opacity: 0.7;
+    }
+</style>
+</head>
+<body>
+
+<div class="universo" id="universo"></div>
+
+<div class="objeto" id="objeto">
+    <img src="https://i.pinimg.com/236x/86/82/cc/8682cca83fd53ef327ab1d256b0a0f7d.jpg" alt="imagen">
+    <div class="texto">¿Me perdonas? zip asp bla 💫</div>
+</div>
+
+<!-- 🎵 Música -->
+<audio id="musica" loop>
+    <source src="ay mi gatito miau miau tiktok  MONTAGEM MIAU (Letra).mp3" type="audio/mpeg">
+</audio>
+
+<div class="mensaje">Haz clic en cualquier parte para activar la música 🎵</div>
+
+<script>
+    // Estrellas
+    const universo = document.getElementById("universo");
+
+    for (let i = 0; i < 100; i++) {
+        let estrella = document.createElement("div");
+        estrella.classList.add("estrella");
+        estrella.style.top = Math.random() * 100 + "%";
+        estrella.style.left = Math.random() * 100 + "%";
+        estrella.style.animationDuration = (Math.random() * 3 + 1) + "s";
+        universo.appendChild(estrella);
+    }
+
+    // Movimiento rebotando
+    const objeto = document.getElementById("objeto");
+
+    let x = 100;
+    let y = 200;
+    let dx = 2;
+    let dy = 2;
+
+    function animar() {
+        const ancho = window.innerWidth;
+        const alto = window.innerHeight;
+
+        x += dx;
+        y += dy;
+
+        if (x <= 0 || x + 120 >= ancho) dx *= -1;
+        if (y <= 0 || y + 150 >= alto) dy *= -1;
+
+        objeto.style.left = x + "px";
+        objeto.style.top = y + "px";
+
+        requestAnimationFrame(animar);
+    }
+
+    animar();
+
+    // 🎵 Activar música con clic
+    document.addEventListener("click", () => {
+        const musica = document.getElementById("musica");
+        musica.play();
+    }, { once: true });
+</script>
+
+</body>
+</html>
